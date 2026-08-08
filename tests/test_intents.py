@@ -73,3 +73,27 @@ def test_high_pain_score_upgrades_priority():
     assert extract_pain_score("my pain is 8 today") == 8
     assert classify("my pain is 8 today").priority is Priority.CRITICAL
     assert classify("my pain is 2 today").priority is Priority.URGENT
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "saans lene mein takleef ho rahi hai",
+        "सांस लेने में तकलीफ हो रही है",
+        "khoon beh raha hai",
+        "patient behosh ho gaya",
+        "she is having trouble breathing",
+    ],
+)
+def test_emergency_phrasings_reach_rapid_response(message):
+    """Phrasings families actually use must never land on a comfort queue."""
+    result = classify(message)
+    assert result.department is Department.RAPID_RESPONSE
+    assert result.priority is Priority.CRITICAL
+
+
+def test_devanagari_symptoms_route_to_nursing():
+    result = classify("मुझे बुखार है")
+    assert result.department is Department.NURSING
+    assert result.priority is Priority.URGENT
+    assert result.language is Language.HINDI

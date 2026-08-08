@@ -115,3 +115,10 @@ td.msg { max-width: 280px; }
 
 .row-actions button { font-size: 12px; padding: 4px 8px; margin-right: 4px; }
 .empty { color: var(--muted); text-align: center; padding: 22px; }
+
+body.centered { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+.login { width: 320px; }
+.login h1 { font-size: 20px; margin: 0 0 4px; }
+input { width: 100%; font: inherit; color: var(--text); background: #101c27; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.error { color: var(--critical); font-size: 13px; min-height: 18px; margin: 8px 0 0; }
+#signout { font-size: 12px; }

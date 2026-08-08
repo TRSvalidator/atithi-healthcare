@@ -6,7 +6,9 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from app.core.his import HISClient, his_client
-from app.core.intents import classify, extract_pain_score
+from app.core.intents import extract_pain_score
+from app.core.llm import classify
+from app.core.messaging import record_inline_reply, send_proactive
 from app.core.models import (
     Classification,
     Department,
@@ -117,7 +119,7 @@ class RoutingEngine:
                     ticket.notes.append("Anomaly flagged for telehealth review")
 
         self.store.add(ticket)
-        self.store.log_outbound(patient.phone, reply, ticket.id)
+        record_inline_reply(patient.phone, reply, ticket.id, self.store)
         return RoutingResult(classification, ticket, reply, patient)
 
     # -- SLA ---------------------------------------------------------------
@@ -134,8 +136,14 @@ class RoutingEngine:
             updated = self.store.escalate(ticket.id, patient.floor_manager, now)
             if updated is None:
                 continue
-            self.store.log_outbound(
-                patient.phone, compose_escalation_notice(patient), ticket.id
+            send_proactive(
+                patient.phone,
+                compose_escalation_notice(patient),
+                ticket.id,
+                self.store,
+            )
+            self.store.record_audit(
+                "system", "sla_escalation", ticket.id, f"Escalated to {patient.floor_manager}"
             )
             escalated.append(updated)
         return escalated

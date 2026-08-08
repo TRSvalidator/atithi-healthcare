@@ -5,8 +5,9 @@ from __future__ import annotations
 import re
 from xml.sax.saxutils import escape
 
-from fastapi import APIRouter, Form, Response
+from fastapi import APIRouter, Depends, Form, Response
 
+from app.core.auth import StaffUser, current_staff
 from app.core.router import engine
 from app.core.security import verify_twilio_signature
 
@@ -37,7 +38,7 @@ async def inbound_whatsapp(
 
 
 @router.post("/whatsapp/simulate")
-async def simulate(payload: dict) -> dict:
+async def simulate(payload: dict, staff: StaffUser = Depends(current_staff)) -> dict:
     """JSON-friendly entrypoint used by the dashboard simulator and tests."""
     result = engine.handle_message(
         _strip_channel(str(payload.get("from", ""))),

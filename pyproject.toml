@@ -9,6 +9,10 @@ dependencies = [
     "jinja2>=3.1",
     "pydantic>=2.6",
     "python-multipart>=0.0.9",
+    "sqlalchemy>=2.0",
+    "itsdangerous>=2.1",
+    "twilio>=9.0",
+    "openai>=1.30",
 ]
 
 [project.optional-dependencies]
@@ -26,3 +30,13 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's dependency markers are meant to be used as argument defaults.
+extend-immutable-calls = [
+    "fastapi.Cookie",
+    "fastapi.Depends",
+    "fastapi.Form",
+    "fastapi.Header",
+    "fastapi.Query",
+]

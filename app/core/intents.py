@@ -37,10 +37,14 @@ RULES: tuple[IntentRule, ...] = (
         priority=Priority.CRITICAL,
         terms=(
             "can't breathe", "cant breathe", "not breathing", "chest pain",
+            "trouble breathing", "breathing difficulty", "short of breath",
             "bleeding", "unconscious", "collapsed", "seizure", "choking",
-            "saans nahi", "saans nhi", "dam ghut", "seene me dard",
+            "saans nahi", "saans nhi", "saans lene", "saans phool",
+            "dam ghut", "seene me dard", "seene mein dard", "behosh",
             "chaati me dard", "emergency", "help me now", "severe pain",
-            "bahut dard", "bohot dard",
+            "bahut dard", "bohot dard", "khoon beh", "khoon nikal",
+            "सांस लेने", "साँस लेने", "सीने में दर्द",
+            "बेहोश", "खून",
         ),
         weight=3.0,
     ),
@@ -64,7 +68,8 @@ RULES: tuple[IntentRule, ...] = (
         terms=(
             "vomiting", "fever", "dizzy", "nausea", "pain", "dard", "bukhar",
             "ulti", "chakkar", "swelling", "medicine", "dawai", "injection",
-            "bathroom help", "cannot walk",
+            "bathroom help", "cannot walk", "takleef", "tabiyat",
+            "दर्द", "बुखार", "उल्टी", "चक्कर", "दवा", "तकलीफ",
         ),
     ),
     IntentRule(

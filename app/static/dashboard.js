@@ -101,9 +101,17 @@ function renderStats(stats) {
 async function refresh() {
   const department = $("#filter").value;
   const query = department ? `?department=${department}` : "";
+  const [ticketsResponse, statsResponse] = await Promise.all([
+    fetch(`/api/tickets${query}`),
+    fetch("/api/analytics"),
+  ]);
+  if (ticketsResponse.status === 401 || statsResponse.status === 401) {
+    window.location.href = "/login";
+    return;
+  }
   const [tickets, stats] = await Promise.all([
-    fetch(`/api/tickets${query}`).then((r) => r.json()),
-    fetch("/api/analytics").then((r) => r.json()),
+    ticketsResponse.json(),
+    statsResponse.json(),
   ]);
   renderTickets(tickets);
   renderStats(stats);
@@ -117,6 +125,10 @@ function init() {
     $("#filter").appendChild(option);
   }
   $("#send").onclick = sendMessage;
+  $("#signout").onclick = async () => {
+    await fetch("/auth/logout", { method: "POST" });
+    window.location.href = "/login";
+  };
   $("#filter").onchange = refresh;
   $("#sweep").onclick = async () => {
     await fetch("/api/escalations/sweep", { method: "POST" });
