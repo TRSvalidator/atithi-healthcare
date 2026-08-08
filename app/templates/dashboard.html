@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="/static/dashboard.css" />
+</head>
+<body>
+  <header>
+    <h1>Atithi OS <span class="badge">Healthcare V1</span></h1>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <main>
+    <section class="panel simulator">
+      <h2>WhatsApp simulator</h2>
+      <p class="hint">Send a patient message the way WhatsApp would.</p>
+      <label for="patient">Patient</label>
+      <select id="patient">
+        {% for p in patients %}
+        <option value="{{ p.phone }}">{{ p.name }} — {{ p.room }} ({{ p.ward }})</option>
+        {% endfor %}
+      </select>
+      <label for="message">Message</label>
+      <textarea id="message" rows="3" placeholder="Can I get an extra blanket?"></textarea>
+      <div class="examples">
+        <button class="chip" type="button">Can I get an extra blanket?</button>
+        <button class="chip" type="button">My IV is beeping</button>
+        <button class="chip" type="button">I can't breathe</button>
+        <button class="chip" type="button">Doctor kab aayenge?</button>
+        <button class="chip" type="button">AC is too cold</button>
+      </div>
+      <button id="send" class="primary" type="button">Send message</button>
+      <div id="conversation" class="conversation"></div>
+    </section>
+
+    <section class="panel queues">
+      <div class="queue-header">
+        <h2>Departmental queues</h2>
+        <div>
+          <select id="filter">
+            <option value="">All departments</option>
+          </select>
+          <button id="sweep" type="button">Run SLA sweep</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Priority</th><th>Department</th><th>Room</th>
+            <th>Message</th><th>Assignee</th><th>Status</th><th>Age</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="tickets"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>
