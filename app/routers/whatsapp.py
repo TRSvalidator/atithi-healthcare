@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from xml.sax.saxutils import escape
 
 from fastapi import APIRouter, Form, Response
@@ -13,7 +14,9 @@ router = APIRouter(prefix="/webhooks", tags=["whatsapp"])
 
 
 def _strip_channel(value: str) -> str:
-    return value.replace("whatsapp:", "").strip()
+    """Reduce `whatsapp:+91 90000 00001` to the canonical `+919000000001`."""
+    digits = re.sub(r"\D", "", value.replace("whatsapp:", ""))
+    return f"+{digits}" if digits else ""
 
 
 def _twiml(body: str) -> str:

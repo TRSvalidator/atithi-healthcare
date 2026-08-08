@@ -69,6 +69,15 @@ def test_ticket_filtering_and_analytics(client):
     assert client.get("/api/departments/load").json()["housekeeping"] == 1
 
 
+def test_phone_numbers_are_normalized(client):
+    response = client.post(
+        "/webhooks/whatsapp",
+        data={"From": "whatsapp: 91 90000 00001", "Body": "extra blanket"},
+    )
+    assert response.status_code == 200
+    assert store.list()[0].patient_phone == "+919000000001"
+
+
 def test_missing_ticket_returns_404(client):
     assert client.get("/api/tickets/ATH-99999").status_code == 404
 
